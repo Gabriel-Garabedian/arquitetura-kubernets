@@ -1,5 +1,36 @@
 # Arquitetura Kubernetes
 
+## Visão geral da arquitetura (Gabriel)
+
+O arquivo [`kubernetes.drawio`](kubernetes.drawio) apresenta o caminho de uma requisição e os principais
+componentes de um cluster Kubernetes. Abra-o no VS Code com a extensão **Draw.io Integration** ou em
+[app.diagrams.net](https://app.diagrams.net/).
+
+### Componentes da arquitetura
+
+| Componente | Função |
+|---|---|
+| **Cluster** | Conjunto de máquinas (Nodes) gerenciadas como um ambiente Kubernetes. |
+| **Control Plane** | Camada que recebe pedidos, guarda o estado desejado e coordena o cluster. |
+| **kube-apiserver** | API central do cluster; recebe as operações do `kubectl` e permite que os demais componentes consultem ou atualizem recursos. |
+| **etcd** | Banco chave-valor distribuído que persiste o estado e os dados de configuração do cluster. |
+| **kube-scheduler** | Escolhe em qual Node executar um Pod ainda não agendado, considerando recursos e restrições. |
+| **kube-controller-manager** | Executa controladores que comparam o estado atual com o desejado e tentam reconciliá-los. |
+| **Node** | Máquina de trabalho que executa Pods; pode ser física ou virtual. |
+| **kubelet** | Agente do Node que conversa com a API e garante que os Pods atribuídos estejam em execução. |
+| **kube-proxy** | Configura regras de rede usadas para encaminhar conexões dos Services aos Pods. |
+| **Container runtime** | Software, como `containerd`, que baixa imagens e inicia containers. |
+| **Pod** | Menor unidade implantável do Kubernetes; agrupa um ou mais containers que compartilham rede e armazenamento. |
+| **Service** | Fornece um endereço estável e encaminha tráfego para Pods selecionados por labels. Neste projeto, `NodePort` publica a porta `30080` do Node. |
+| **Deployment** | Declara a versão desejada de uma aplicação e facilita atualizações e reversões; normalmente cria e gerencia um ReplicaSet. |
+| **ReplicaSet** | Mantém em execução a quantidade de réplicas de Pod declarada. O `pod.yml` deste projeto cria um Pod diretamente, sem Deployment/ReplicaSet. |
+| **kubectl** | Ferramenta de linha de comando que envia operações à API do cluster, por exemplo `kubectl apply` e `kubectl get`. |
+| **Ingress / Ingress Controller** | Alternativa para publicar aplicações HTTP/HTTPS usando regras de host e caminho; não é usado no exemplo, que usa `NodePort`. |
+
+Fluxo de configuração: `kubectl` envia o manifesto ao API Server; o estado é persistido no `etcd` e os componentes
+de controle coordenam a execução no Node. Fluxo da aplicação deste projeto: navegador → Node na porta `30080` →
+Service na porta `80` → Pod/container nginx na porta `80`. O Service encontra o Pod pelo label `app: k8s-recuperacao`.
+
 ## Imagem própria, Pod e Service (Victor Julius)
 
 Esta parte cobre a **imagem própria** publicada no Docker Hub e os manifestos `pod.yml` e `service.yml`, que
