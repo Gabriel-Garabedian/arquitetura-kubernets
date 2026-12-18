@@ -75,3 +75,38 @@ Para remover: `kubectl delete -f service.yml -f pod.yml`.
 
 > As evidências oficiais da execução no minikube (comandos, resultados e acesso pelo navegador) ficam na parte
 > do Filipe.
+
+## Execução no minikube (Filipe)
+
+Ambiente: Fedora 44, minikube v1.39.0 com driver Docker, Kubernetes v1.37.0.
+
+### Comandos
+
+```bash
+minikube start --driver=docker
+kubectl get nodes
+kubectl apply -f pod.yml -f service.yml
+kubectl wait --for=condition=Ready pod --all --timeout=180s
+kubectl get pods -o wide
+kubectl get svc
+minikube service k8s-recuperacao-service
+```
+
+### Resultado
+
+- O nó `minikube` subiu como `Ready`.
+- O pod `k8s-recuperacao-pod` ficou `1/1 Running` com a imagem `vjls21/k8s-recuperacao:1.0`, baixada do Docker Hub.
+- O service `k8s-recuperacao-service` é do tipo NodePort e expõe a porta 80 do pod na porta 30080 do nó.
+- A aplicação abriu no navegador em `http://192.168.49.2:30080`.
+
+### Evidências (pasta `evidencias/`)
+
+| Arquivo | O que mostra |
+|---|---|
+| 01-apply.txt | Criação do pod e do service |
+| 02-pods.txt | Pod em Running |
+| 03-services.txt | Service NodePort 80:30080 |
+| 04-describe-pod.txt | Detalhes do pod, imagem e eventos de pull |
+| 05-service-url.txt | URL do service |
+| 06-curl.txt | Resposta HTML da aplicação |
+| 07-navegador.png | Acesso pelo navegador |

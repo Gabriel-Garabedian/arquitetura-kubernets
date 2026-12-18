@@ -1,0 +1,2 @@
+NAME                  READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+k8s-recuperacao-pod   1/1     Running   0          6s    10.244.0.3   minikube   <none>           <none>

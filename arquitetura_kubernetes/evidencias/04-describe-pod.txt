@@ -1,0 +1,58 @@
+Name:             k8s-recuperacao-pod
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Thu, 17 Dec 2026 23:14:10 -0300
+Labels:           app=k8s-recuperacao
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.3
+IPs:
+  IP:  10.244.0.3
+Containers:
+  k8s-recuperacao:
+    Container ID:   containerd://19ec58e0aca5d8174e4a64b8e742c94d6b8df5983efacb22bb51a0ea5592dceb
+    Image:          vjls21/k8s-recuperacao:1.0
+    Image ID:       docker.io/vjls21/k8s-recuperacao@sha256:d6b0d9072e85efa9356526f0644f3c2c0e7317182e8e2f23fc75623e6a18976c
+    Port:           80/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Thu, 17 Dec 2026 23:14:16 -0300
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     200m
+      memory:  64Mi
+    Requests:
+      cpu:        50m
+      memory:     32Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-9zvvm (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-9zvvm:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  6s    default-scheduler  Successfully assigned default/k8s-recuperacao-pod to minikube
+  Normal  Pulling    5s    kubelet            spec.containers{k8s-recuperacao}: Pulling image "vjls21/k8s-recuperacao:1.0"
+  Normal  Pulled     0s    kubelet            spec.containers{k8s-recuperacao}: Successfully pulled image "vjls21/k8s-recuperacao:1.0" in 4.895s (4.895s including waiting). Image size: 20975423 bytes.
+  Normal  Created    0s    kubelet            spec.containers{k8s-recuperacao}: Container created
+  Normal  Started    0s    kubelet            spec.containers{k8s-recuperacao}: Container started

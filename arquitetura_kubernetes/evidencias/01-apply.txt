@@ -1,0 +1,2 @@
+pod/k8s-recuperacao-pod created
+service/k8s-recuperacao-service created

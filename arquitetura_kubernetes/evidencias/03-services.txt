@@ -1,0 +1,3 @@
+NAME                      TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+k8s-recuperacao-service   NodePort    10.102.32.21   <none>        80:30080/TCP   6s
+kubernetes                ClusterIP   10.96.0.1      <none>        443/TCP        3m10s
