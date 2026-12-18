@@ -54,8 +54,9 @@ docker login
 docker push vjls21/k8s-recuperacao:1.0
 ```
 
-Usamos uma **tag fixa (`1.0`)** em vez de `latest`: assim o Pod sempre roda a mesma versão da imagem, e uma
-publicação nova não muda o que está no cluster sem querer.
+Usamos uma **tag explícita (`1.0`)** em vez de `latest` para identificar a versão configurada. Tags do Docker
+Hub são mutáveis; ao publicar uma versão nova, use uma nova tag para evitar alterar inadvertidamente a imagem
+referenciada pelo manifesto.
 
 ### Pod (`pod.yml`)
 
